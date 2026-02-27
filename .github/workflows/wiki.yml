@@ -12,11 +12,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          REPO_NAME=${{ github.event.repository.name }}
-          OWNER=${{ github.event.repository.owner.login }}
-
           # Cloner le wiki
-          git clone "https://token:$GITHUB_TOKEN@github.com/$OWNER/$REPO_NAME.wiki.git" wiki
+          git clone "https://github.com/EphecLLN/2t-tps-admin-ii-2026-tp-admin-II-2026.wiki.git" wiki
 
           # Configurer git et pousser
           git config --global user.name "GitHub Actions"
