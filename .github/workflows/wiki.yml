@@ -1,23 +1,48 @@
-name: Initialize Wiki
+name: Import Wiki template pages - CAUTION - COULD ERASE EXISTiNG WIKI! 
 on:
-  create:
+  workflow_dispatch:
+
 jobs:
-  init-wiki:
+  copy-wiki:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Initialize Wiki
+      - name: Copy Wiki from A to B
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # Cloner le wiki
-          git clone "https://github.com/EphecLLN/2t-tps-admin-ii-2026-tp-admin-II-2026.wiki.git" wiki
+          # Définir les variables
+          REPO_A="EphecLLN/2t-tps-admin-ii-2026-tp-admin-II-2026"  # Dépôt source
+          REPO_B=${{ github.event.repository.name }}              # Dépôt destination (courant)
+          OWNER_B=${{ github.event.repository.owner.login }}      # Propriétaire du dépôt B
 
-          # Configurer git et pousser
-          git config --global user.name "GitHub Actions"
-          git config --global user.email "actions@github.com"
-          git add .
-          git commit -m "Initialisation du wiki"
-          git push
+          # URLs
+          WIKI_A_URL="https://token:$GITHUB_TOKEN@github.com/$REPO_A.wiki.git"
+          WIKI_B_URL="https://token:$GITHUB_TOKEN@github.com/$OWNER_B/$REPO_B.wiki.git"
+
+          echo "URL du wiki source : $WIKI_A_URL"
+          echo "URL du wiki destination : $WIKI_B_URL"
+
+          # Cloner le wiki source
+          if ! git clone "$WIKI_A_URL" wiki-source; then
+            echo "Erreur : Impossible de cloner le wiki source."
+            exit 1
+          fi
+
+          # Vérifier si le wiki destination existe
+          if ! git ls-remote "$WIKI_B_URL" &> /dev/null; then
+            echo "Le wiki destination n'existe pas encore, créez-le manuellement avant de relancer ce script"
+
+          else
+            echo "Le wiki destination existe déjà. Mise à jour en cours..."
+
+            # Redéfinir le remote pour pointer vers le wiki destination
+            cd wiki-source
+            git remote set-url origin "$WIKI_B_URL"
+
+            echo "Git remote for the local wiki changed.  Preparing to push the wiki pages...  "
+            # Pousser vers le wiki destination
+            git push --force origin master || {
+              echo "Erreur : Impossible de pousser vers le wiki destination."
+              exit 1
+            }
+          fi
