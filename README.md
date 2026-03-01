@@ -9,4 +9,4 @@ Cela peut être réalisé automatiquement en début de semestre en suivant la pr
 3.  Cliquez sur le bouton "Run workflow" dans la zone bleue.
 4.  Si tout se passe bien, une pastille verte avec un V indique la réussite de l'importation.  Rendez-vous dans l'onglet Wiki pour vérifier l'importation des pages.
 
-**‼️ ATTENTION ‼️ : Si vous avez déjà créé des pages Wiki, cette opération est susceptible de les supprimer sans possibilité de retour en arrière ! Il est donc conseillé de plutôt faire une synchronisation manuelle en allant copier/coller les templates depuis le wiki d'origine, ou alors de sauvegarder vos textes localement avant de lancer la Github Action.**
+**‼️ ATTENTION ‼️ : Si vous avez déjà créé des pages Wiki avec du contenu sur votre repository, cette opération est susceptible de les supprimer sans possibilité de retour en arrière ! Dans ce cas, il est conseillé de plutôt faire une synchronisation manuelle en allant copier/coller les templates depuis le wiki d'origine, ou alors de sauvegarder vos textes localement avant de lancer la Github Action.**
