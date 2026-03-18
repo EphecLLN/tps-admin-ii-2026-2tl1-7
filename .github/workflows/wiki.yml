@@ -1,0 +1,50 @@
+name: Import Wiki template pages - USE WITH CAUTION! 
+on:
+  workflow_dispatch:
+
+jobs:
+  copy-wiki:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Copy Wiki from A to B
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Définir les variables
+          REPO_A="EphecLLN/2t-tps-admin-ii-2026-tp-admin-II-2026"  # Dépôt source
+          REPO_B=${{ github.event.repository.name }}              # Dépôt destination (courant)
+          OWNER_B=${{ github.event.repository.owner.login }}      # Propriétaire du dépôt B
+
+          # URLs
+          WIKI_A_URL="https://token:$GITHUB_TOKEN@github.com/$REPO_A.wiki.git"
+          WIKI_B_URL="https://token:$GITHUB_TOKEN@github.com/$OWNER_B/$REPO_B.wiki.git"
+
+          echo "URL du wiki source : $WIKI_A_URL"
+          echo "URL du wiki destination : $WIKI_B_URL"
+
+          # Cloner le wiki source
+          if ! git clone "$WIKI_A_URL" wiki-source; then
+            echo "Erreur : Impossible de cloner le wiki source."
+            exit 1
+          fi
+
+          # Vérifier si le wiki destination existe
+          if ! git ls-remote "$WIKI_B_URL" &> /dev/null; then
+            echo "Le wiki destination n'existe pas encore, créez-le manuellement avant de relancer ce script"
+
+          else
+            echo "Le wiki destination existe déjà. Mise à jour en cours..."
+
+            # Redéfinir le remote pour pointer vers le wiki destination
+            cd wiki-source
+            git remote set-url origin "$WIKI_B_URL"
+            echo "Git remote changed.  Fetching current Wiki pages  "
+            git pull
+            echo "Pushing the wiki pages.  This may result in merging modifications between the existing content and the templates... "
+            # Pousser vers le wiki destination
+            git push origin master || {
+              echo "Erreur : Impossible de pousser vers le wiki destination."
+              exit 1
+            }
+            echo "Wiki updated." 
+          fi
