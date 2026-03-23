@@ -1,0 +1,49 @@
+services:
+  nginx:
+    image: nginx:latest
+    container_name: nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./html:/var/www/html:rw
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - php
+    networks:
+      - web_net
+
+  php:
+    build: ./php
+    container_name: php
+    volumes:
+      - ./html:/var/www/html:ro
+    env_file:
+      - db.env
+    networks:
+      - web_net
+      - db_net
+
+  mariadb:
+    image: mariadb:11.1
+    container_name: mariadb
+    env_file:
+      - db/root.env
+      - db.env
+    volumes:
+      - mariadb_data:/var/lib/mysql
+      - ./db/sql:/docker-entrypoint-initdb.d:ro
+      - ./db/conf:/etc/mysql/conf.d:ro
+    networks:
+      - db_net
+
+networks:
+  web_net:
+    driver: bridge
+  db_net:
+    driver: bridge
+    internal: true
+
+volumes:
+  mariadb_data:
