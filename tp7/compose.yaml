@@ -1,0 +1,28 @@
+services:
+  mailserver:
+    image: ghcr.io/docker-mailserver/docker-mailserver:latest
+    container_name: mailserver
+    hostname: mail.l1-7.ephec-ti.be
+    domainname: l1-7.ephec-ti.be
+    ports:
+      - "25:25"
+      - "143:143"
+      - "587:587"
+      - "993:993"
+    volumes:
+      - ./docker-data/mail-data/:/var/mail/
+      - ./docker-data/mail-state/:/var/mail-state/
+      - ./docker-data/mail-logs/:/var/log/mail/
+      - ./docker-data/config/:/tmp/docker-mailserver/
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+    environment:
+      - SSL_TYPE=letsencrypt
+      - ENABLE_SPAMASSASSIN=1
+      - ENABLE_CLAMAV=0
+      - ENABLE_FAIL2BAN=0
+      - ENABLE_OPENDKIM=1
+      - POSTMASTER_ADDRESS=postmaster@l1-7.ephec-ti.be
+    cap_add:
+      - NET_ADMIN
+      - SYS_PTRACE
+    restart: unless-stopped

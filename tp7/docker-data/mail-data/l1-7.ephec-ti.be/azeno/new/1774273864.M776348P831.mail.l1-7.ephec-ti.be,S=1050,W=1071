@@ -1,0 +1,21 @@
+Return-Path: <test@l1-7.ephec-ti.be>
+Delivered-To: azeno@l1-7.ephec-ti.be
+Received: from mail.l1-7.ephec-ti.be
+	by mail.l1-7.ephec-ti.be with LMTP
+	id SAg2LkhFwWk/AwAAV3mFag
+	(envelope-from <test@l1-7.ephec-ti.be>)
+	for <azeno@l1-7.ephec-ti.be>; Mon, 23 Mar 2026 13:51:04 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=l1-7.ephec-ti.be;
+	s=mail; t=1774273864;
+	bh=frcCV1k9oG9oKj3dpUqdJg1PxRT2RSN/XKdLCPjaYaY=; h=From;
+	b=iAn+uITLOO5uWp1rp9oUfXL3LupeN7/+5Eo2/j51PqZArfo0WP7C3wu4AUngjnUh0
+	 v6kHH1A80i9JhZQe2/rwxX8XJS2yEGKPCDXA7zZTnLQjYlqTS4aD/6n+Qtud9Bd3Sn
+	 1LYZs4mBgRSQHgssvOG38x3MI7jTdK1zsF24op14h85tsDr+J6fvX73BZH1+yt2H6i
+	 OlYtMi/TqQtDR/eOzoSVtnjd1eZSg0gGXSFLp+7OtJeujm7gbjhyeivpdwFlEno26c
+	 Ncnmg61sF4DtNHqvjDy2OM6phf05kYTrlXboQTAdDAwIz6JfF5aWBvTzSNICS2X3El
+	 WtCwObuRS6rDQ==
+Received: by mail.l1-7.ephec-ti.be (Postfix, from userid 0)
+	id B0967A756B; Mon, 23 Mar 2026 13:51:04 +0000 (UTC)
+Message-Id: <20260323135104.B0967A756B@mail.l1-7.ephec-ti.be>
+Date: Mon, 23 Mar 2026 13:51:04 +0000 (UTC)
+From: root <test@l1-7.ephec-ti.be>

@@ -1,0 +1,12 @@
+Return-Path: <root@mail.l1-7.ephec-ti.be>
+Delivered-To: azeno@l1-7.ephec-ti.be
+Received: from mail.l1-7.ephec-ti.be
+	by mail.l1-7.ephec-ti.be with LMTP
+	id KogUIdFDwWmuAQAAV3mFag
+	(envelope-from <root@mail.l1-7.ephec-ti.be>)
+	for <azeno@l1-7.ephec-ti.be>; Mon, 23 Mar 2026 13:44:49 +0000
+Received: by mail.l1-7.ephec-ti.be (Postfix, from userid 0)
+	id 7F4A9A7561; Mon, 23 Mar 2026 13:44:49 +0000 (UTC)
+Message-Id: <20260323134449.7F4A9A7561@mail.l1-7.ephec-ti.be>
+Date: Mon, 23 Mar 2026 13:44:49 +0000 (UTC)
+From: root <root@mail.l1-7.ephec-ti.be>
