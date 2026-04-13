@@ -1,0 +1,20 @@
+$TTL 3600
+@       IN      SOA     ns.l1-7.ephec-ti.be. admin.l1-7.ephec-ti.be. (
+                        2025041301      ; Serial
+                        3600            ; Refresh
+                        1800            ; Retry
+                        604800          ; Expire
+                        86400           ; Minimum TTL
+                        )
+
+        IN      NS      ns.l1-7.ephec-ti.be.
+@	IN	MX	10 mail.l1-7.ephec-ti.be.
+@       IN      MX      20 mail2.l1-7.ephec-ti.be.
+
+ns      IN      A       91.134.137.153
+www     IN      A       91.134.137.153
+mail2	IN	A	91.134.137.43	
+mail    IN      A       91.134.137.153
+ftp     IN      A       91.134.137.153
+@       IN      A       91.134.137.153
+blog    IN      A       91.134.137.43
