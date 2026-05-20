@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WoodyToys - Vente en ligne</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        button { margin: 10px; padding: 10px; cursor: pointer; }
+        .result { margin-top: 20px; padding: 10px; border: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+    <h1>WoodyToys - Application de vente en ligne</h1>
+    
+    <div>
+        <h2>Tests API</h2>
+        <button onclick="getTime()">Obtenir l'heure</button>
+        <button onclick="heavyComputation()">Calcul lourd</button>
+        <button onclick="addProduct()">Ajouter produit</button>
+        <button onclick="getLastProduct()">Dernier produit</button>
+        <button onclick="getOrders()">Voir commandes</button>
+    </div>
+    
+    <div id="result" class="result">Résultats ici...</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
