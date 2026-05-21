@@ -1,0 +1,31 @@
+$TTL 3600
+@       IN      SOA     ns.l1-7.ephec-ti.be. admin.l1-7.ephec-ti.be. (
+                        2025032305      ; Serial
+                        3600            ; Refresh
+                        1800            ; Retry
+                        604800          ; Expire
+                        86400           ; Minimum TTL
+                        )
+
+        IN      NS      ns.l1-7.ephec-ti.be.
+
+ns      IN      A       91.134.137.153
+www     IN      A       91.134.137.153
+blog    IN      CNAME   www
+mail    IN      A       91.134.137.153
+ftp     IN      A       91.134.137.153
+@       IN      A       91.134.137.153
+
+; MX Record
+@       IN      MX      10 mail.l1-7.ephec-ti.be.
+
+; SPF Record
+@       IN      TXT     "v=spf1 mx -all"
+
+; DMARC Record
+_dmarc  IN      TXT     "v=DMARC1; p=quarantine; rua=mailto:postmaster@l1-7.ephec-ti.be"
+
+; DKIM Record (split sur plusieurs lignes)
+mail._domainkey IN TXT ( "v=DKIM1; h=sha256; k=rsa; "
+  "p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwLCzDAZFwzXfhU1p+c9RAD7k5bhOPw60+ZG+jP7QbM0kENvMHPK3cxoX5mkODQJmEtJIy7UFWUoNljaItgXdvEvX0vVASY2+H/nmtdwYjKnQNqH5Iz11MdbjkQp1jll9kGX4lPYJUPqq6EqR5UJStzeUFr3WnUqc8Wn5y9W0yLX1UNM7dlLMw1f7EKpKcRM8afn8zerB2KfAt6"
+  "SA1z4D0X01Bw0bRqJLdgMZI6LKaQ72vSJJhuj2LW40IhbpLS6ScDnJDMiUOX69l7tL1WnJ0GuGYDkYqyoElixHZNwbLubOBM/ISMt27giJmuh/CJDSTxfSH+gODoLYBj8gprUXlQIDAQAB" )
