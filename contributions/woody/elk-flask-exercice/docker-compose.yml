@@ -1,0 +1,67 @@
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.17.24
+    container_name: elasticsearch
+    environment:
+      - discovery.type=single-node
+      - ES_JAVA_OPTS=-Xms256m -Xmx256m
+      - xpack.security.enabled=false
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      - es_data:/usr/share/elasticsearch/data
+    ports:
+      - "9200:9200"
+    networks:
+      - elk_net
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:7.17.24
+    container_name: kibana
+    ports:
+      - "5601:5601"
+    depends_on:
+      - elasticsearch
+    networks:
+      - elk_net
+    environment:
+      ELASTICSEARCH_HOSTS: '["http://elasticsearch:9200"]'
+
+  flask_app_1:
+    build: ./app
+    container_name: flask_app_1
+    ports:
+      - "5001:8000"
+    environment:
+      - ES_HOST=elasticsearch
+      - ES_PORT=9200
+      - APP_INSTANCE_ID=app1
+      - APP_TIMESTAMP_OFFSET_SECONDS=0
+    depends_on:
+      - elasticsearch
+    networks:
+      - elk_net
+
+  flask_app_2:
+    build: ./app
+    container_name: flask_app_2
+    ports:
+      - "5002:8000"
+    environment:
+      - ES_HOST=elasticsearch
+      - ES_PORT=9200
+      - APP_INSTANCE_ID=app2
+      - APP_TIMESTAMP_OFFSET_SECONDS=-3600
+    depends_on:
+      - elasticsearch
+    networks:
+      - elk_net
+
+volumes:
+  es_data:
+
+networks:
+  elk_net:
+    driver: bridge

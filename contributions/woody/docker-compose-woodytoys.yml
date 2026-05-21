@@ -1,0 +1,51 @@
+version: "3.9"
+
+services:
+  db:
+    image: zeno0711/woodytoys-db:latest
+    environment:
+      - MYSQL_DATABASE=woody
+      - MYSQL_ROOT_PASSWORD=pass
+    networks:
+      - woodytoys-net
+    deploy:
+      replicas: 1
+      placement:
+        constraints: [node.role == manager]
+
+  api:
+    image: zeno0711/woodytoys-api:latest
+    environment:
+      - MYSQL_DATABASE=woody
+      - MYSQL_HOST=db
+      - MYSQL_ROOT_PASSWORD=pass
+    networks:
+      - woodytoys-net
+    deploy:
+      replicas: 2
+      resources:
+        limits:
+          memory: 1024M
+          cpus: '0.5'
+
+  front:
+    image: zeno0711/woodytoys-front:latest
+    networks:
+      - woodytoys-net
+    deploy:
+      replicas: 3
+
+  reverse:
+    image: zeno0711/woodytoys-reverse:latest
+    ports:
+      - "80:8080"
+    networks:
+      - woodytoys-net
+    deploy:
+      replicas: 2
+      placement:
+        constraints: [node.role == manager]
+
+networks:
+  woodytoys-net:
+    driver: overlay

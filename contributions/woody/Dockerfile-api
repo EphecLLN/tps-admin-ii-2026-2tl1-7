@@ -1,0 +1,12 @@
+FROM zeno0711/woodytoys-api:latest
+
+# Installer Redis client
+RUN pip install redis
+
+# Modifier main.py pour ajouter le cache
+RUN sed -i 's/import os/import os\nimport redis\n\n# Connexion Redis\nredis_client = redis.Redis(host=os.environ.get("REDIS_HOST", "localhost"), port=6379, decode_responses=True)/' /app/main.py
+
+# Modifier la route heavy pour utiliser le cache
+RUN sed -i '/def heavy_operation/a\    # Vérifier le cache Redis\n    cache_key = f"heavy_{name}"\n    cached_result = redis_client.get(cache_key)\n    if cached_result:\n        return {"cached": True, "name": name, "result": cached_result, "timestamp": datetime.now().isoformat()}\n    \n    # Calcul normal\n    result = f"Computation for {name} completed"\n    time.sleep(2)  # Simulation calcul lourd\n    \n    # Sauvegarder dans cache (60 secondes)\n    redis_client.setex(cache_key, 60, result)' /app/main.py
+
+CMD ["python", "-u", "main.py"]

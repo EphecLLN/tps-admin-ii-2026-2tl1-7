@@ -1,0 +1,8 @@
+FROM python:3.9-alpine
+
+RUN pip install pika redis
+
+WORKDIR /app
+COPY worker.py .
+
+CMD ["python", "worker.py"]

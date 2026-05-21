@@ -1,0 +1,135 @@
+version: "3.9"
+
+networks:
+  woodytoys-net:
+    external: true
+    name: woodytoys-net
+
+volumes:
+  db-data:
+  redis-data:
+
+services:
+  db:
+    image: zeno0711/woodytoys-db:latest
+    environment:
+      - MYSQL_DATABASE=woody
+      - MYSQL_ROOT_PASSWORD=pass
+    volumes:
+      - db-data:/var/lib/mysql
+    networks:
+      - woodytoys-net
+    deploy:
+      mode: replicated
+      replicas: 1
+      placement:
+        constraints:
+          - node.labels.type == manager
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-ppass"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    volumes:
+      - redis-data:/data
+    networks:
+      - woodytoys-net
+    deploy:
+      mode: replicated
+      replicas: 1
+      placement:
+        constraints:
+          - node.labels.type == manager
+      resources:
+        limits:
+          cpus: '0.3'
+          memory: 384M
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  api:
+    image: zeno0711/woodytoys-api:latest
+    environment:
+      - MYSQL_HOST=db
+      - MYSQL_DATABASE=woody
+      - MYSQL_ROOT_PASSWORD=pass
+      - REDIS_HOST=redis
+    networks:
+      - woodytoys-net
+    deploy:
+      mode: replicated
+      replicas: 4
+      placement:
+        constraints:
+          - node.role == worker
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 5
+    depends_on:
+      - db
+      - redis
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+  front:
+    image: zeno0711/woodytoys-front:latest
+    networks:
+      - woodytoys-net
+    deploy:
+      mode: replicated
+      replicas: 3
+      placement:
+        constraints:
+          - node.role == worker
+      resources:
+        limits:
+          cpus: '0.3'
+          memory: 256M
+      restart_policy:
+        condition: on-failure
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  reverse:
+    image: zeno0711/woodytoys-reverse:latest
+    ports:
+      - "80:8080"
+    networks:
+      - woodytoys-net
+    deploy:
+      mode: replicated
+      replicas: 2
+      placement:
+        constraints: []
+      resources:
+        limits:
+          cpus: '0.2'
+          memory: 128M
+      restart_policy:
+        condition: on-failure
+    depends_on:
+      - front
+      - api
